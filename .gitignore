@@ -1,0 +1,11 @@
+# Helm
+charts/*.tgz
+*.tgz
+Chart.lock
+**/charts/app-library-*.tgz
+
+# OS & Editors
+.DS_Store
+.vscode/
+.idea/
+*.swp

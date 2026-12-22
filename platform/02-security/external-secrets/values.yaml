@@ -1,0 +1,31 @@
+installCRDs: true
+
+image:
+  repository: registry.internal.example.com:8086/external-secrets/external-secrets
+
+webhook:
+  image:
+    repository: registry.internal.example.com:8086/external-secrets/external-secrets
+  nodeSelector:
+    node-role.kubernetes.io/workers: ""
+  tolerations:
+    - key: node-role.kubernetes.io/workers
+      operator: Exists
+      effect: NoSchedule
+
+certController:
+  image:
+    repository: registry.internal.example.com:8086/external-secrets/external-secrets
+  nodeSelector:
+    node-role.kubernetes.io/workers: ""
+  tolerations:
+    - key: node-role.kubernetes.io/workers
+      operator: Exists
+      effect: NoSchedule
+
+nodeSelector:
+  node-role.kubernetes.io/workers: ""
+tolerations:
+  - key: node-role.kubernetes.io/workers
+    operator: Exists
+    effect: NoSchedule

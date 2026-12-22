@@ -1,0 +1,6 @@
+apiVersion: v2
+name: app-library
+description: Reusable DRY Helm library chart for hardened production microservices.
+type: library
+version: 1.0.0
+appVersion: "1.0.0"

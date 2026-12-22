@@ -1,0 +1,50 @@
+{{- define "app-library.canary" -}}
+{{- if .Values.canary.enabled }}
+{{- $fullname := include "app-library.fullname" . -}}
+apiVersion: flagger.app/v1beta1
+kind: Canary
+metadata:
+  name: {{ $fullname }}
+  labels:
+    {{- include "app-library.labels" . | nindent 4 }}
+spec:
+  provider: istio
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: {{ $fullname }}
+  progressDeadlineSeconds: 300
+  service:
+    port: {{ .Values.service.port | default 80 }}
+    targetPort: http
+    gateways:
+      - {{ .Values.canary.gateway | default "istio-ingress/istio-gateway" }}
+      - mesh
+    hosts:
+      - {{ .Values.canary.host | quote }}
+  analysis:
+    interval: {{ .Values.canary.interval | default "1m" }}
+    threshold: {{ .Values.canary.threshold | default 3 }}
+    maxWeight: {{ .Values.canary.maxWeight | default 60 }}
+    stepWeight: {{ .Values.canary.stepWeight | default 20 }}
+    match:
+      - headers:
+          x-canary:
+            exact: "true"
+    metrics:
+      - name: istio-request-success-rate
+        templateRef:
+          name: istio-request-success-rate
+          namespace: {{ .Release.Namespace }}
+        thresholdRange:
+          min: 99
+        interval: 1m
+      - name: istio-request-duration-p95
+        templateRef:
+          name: istio-request-duration-p95
+          namespace: {{ .Release.Namespace }}
+        thresholdRange:
+          max: 1000
+        interval: 1m
+{{- end }}
+{{- end -}}

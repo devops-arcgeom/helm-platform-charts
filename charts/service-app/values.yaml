@@ -1,0 +1,82 @@
+global:
+  env: dev
+
+nameOverride: ""
+fullnameOverride: ""
+replicaCount: 1
+
+image:
+  repository: registry.internal.example.com:8087/platform-app
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+imagePullSecrets: []
+podLabels: {}
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  host: dev.app.example.com
+  annotations: {}
+
+probes:
+  livenessPath: /healthz
+  readinessPath: /readyz
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 64Mi
+  limits:
+    cpu: 250m
+    memory: 192Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+
+externalSecret:
+  enabled: true
+  storeName: vault-backend
+  refreshInterval: 1h
+  remoteKey: acme-platform/dev/app
+
+priorityClass:
+  create: false
+  name: ""
+  value: 10000
+  preemptionPolicy: Never
+  description: "Low-priority dev workloads"
+
+resourceQuota:
+  enabled: false
+  hard: {}
+
+limitRange:
+  enabled: false
+  default: {}
+  defaultRequest: {}
+  max: {}
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+canary:
+  enabled: false
+  gateway: istio-ingress/istio-gateway
+  host: app.example.com
+  interval: 1m
+  threshold: 3
+  maxWeight: 60
+  stepWeight: 20
+
+nodeSelector: {}
+tolerations: []

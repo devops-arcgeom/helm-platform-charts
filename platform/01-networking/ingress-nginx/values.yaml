@@ -1,0 +1,24 @@
+controller:
+  kind: DaemonSet
+  image:
+    registry: registry.internal.example.com:8083
+    image: ingress-nginx/controller
+    tag: v1.12.0
+    digest: "" # Allow pull-through registry mirror resolution by tag
+  admissionWebhooks:
+    enabled: false
+  nodeSelector:
+    node-role.kubernetes.io/ingress: ""
+  tolerations:
+    - key: node-role.kubernetes.io/ingress
+      operator: Exists
+      effect: NoSchedule
+  resources:
+    requests:
+      cpu: 100m
+      memory: 128Mi
+    limits:
+      cpu: 500m
+      memory: 384Mi
+  service:
+    type: LoadBalancer
