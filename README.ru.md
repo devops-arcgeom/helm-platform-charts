@@ -3,7 +3,7 @@
 </div>
 
 <div align="left">
-  ⬅️ Назад к <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#track-c"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> delivery &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/zero-trust-cicd/blob/main/README.ru.md"><b>zero-trust-cicd</b></a> &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/gitops-flux-canary/blob/main/README.ru.md"><b>gitops-flux-canary</b></a>
+  ⬅️ Назад к <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#track-c"><b>DevOps-портфолио</b></a> &nbsp;·&nbsp; <b>Тег:</b> delivery &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/zero-trust-cicd/blob/main/README.ru.md"><b>zero-trust-cicd</b></a> &nbsp;·&nbsp; <a href="https://github.com/devops-arcgeom/gitops-flux-canary/blob/main/README.ru.md"><b>gitops-flux-canary</b></a>
 </div>
 
 <div align="center">
@@ -34,7 +34,7 @@
 <p>
   <a href="#deploy"><img src="https://img.shields.io/badge/%F0%9F%9A%80%20ЛИНТ%20И%20РЕНДЕР-0066FF?style=for-the-badge" alt="Линт и рендер" /></a>
   <a href="charts/app-library/templates/_deployment.yaml"><img src="https://img.shields.io/badge/СМОТРЕТЬ%20LIBRARY%20ЧАРТ-181717?style=for-the-badge&logo=helm&logoColor=white" alt="Смотреть library чарт" /></a>
-  <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
+  <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#projects"><img src="https://img.shields.io/badge/%E2%AC%85%20ВСЕ%20РЕПО-10B981?style=for-the-badge" alt="Все репо" /></a>
 </p>
 
 </div>
@@ -216,7 +216,7 @@ helm-platform-charts/
 <div align="center">
 
 <p>
-  <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md#track-c">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
+  <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md#track-c">🏠 <b>Назад к портфолио</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/devops-arcgeom/zero-trust-cicd/blob/main/README.ru.md"><b>zero-trust-cicd</b></a> &nbsp;·&nbsp;
   <a href="https://github.com/devops-arcgeom/gitops-flux-canary/blob/main/README.ru.md"><b>gitops-flux-canary</b></a> &nbsp;·&nbsp;
   <a href="#deploy">запуск</a> &nbsp;·&nbsp;
@@ -224,7 +224,7 @@ helm-platform-charts/
   <a href="#faq">faq</a>
 </p>
 
-<p><b>Часть <a href="https://github.com/devops-arcgeom/devops-portfolio/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: delivery.</b></p>
+<p><b>Часть <a href="https://github.com/devops-arcgeom/devops-arcgeom/blob/main/README.ru.md">DevOps-портфолио</a> — Тег: delivery.</b></p>
 
 <p><sub>#Helm &nbsp;·&nbsp; #LibraryChart &nbsp;·&nbsp; #Kubernetes &nbsp;·&nbsp; #OCI &nbsp;·&nbsp; #ExternalSecrets</sub></p>
 
