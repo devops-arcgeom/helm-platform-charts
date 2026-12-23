@@ -46,12 +46,12 @@
 
 Микросервисы используют единый версионированный **library-чарт (app-library)**, а аддоны разложены по 4 доменным папкам (**networking, security, delivery, observability**) — решение одинаково работает на AWS EKS и on-premises Kubernetes.
 
-| Задача | Было | **Стало (измеримый эффект)** |
-| :--- | :--- | :--- |
-| **Копипаст YAML** | 20+ репо с дублями шаблонов | **~80% меньше YAML** — правка в одном app-library |
-| **Небезопасные дефолты** | Контейнеры запускаются от root | **100% restricted-дефолты** (non-root, read-only FS) |
-| **Медленная проверка** | Нужен доступ к registry | **&lt; 5с офлайн-линт и рендер** через локальную зависимость |
-| **Устаревшие API** | Старые v1beta1 ExternalSecrets | **Стабильный ESO v1** во всех чартах |
+| Направление | Результат |
+| :--- | :--- |
+| **Копипаст YAML** | **~80% меньше YAML** — правка в одном app-library |
+| **Небезопасные дефолты** | **100% restricted-дефолты** (non-root, read-only FS) |
+| **Медленная проверка** | **&lt; 5с офлайн-линт и рендер** через локальную зависимость |
+| **Устаревшие API** | **Стабильный ESO v1** во всех чартах |
 
 > 🚀 Тег: **delivery** — без привязки к облаку, работает на AWS EKS и On-Premises.
 
@@ -60,26 +60,15 @@
 <a id="features"></a>
 ## ✨ Ключевые возможности
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### 🧩 DRY Library-чарт
 * **Однострочные шаблоны** в service-app делегируют всю генерацию в app-library
 * **Встроенные защиты:** PriorityClass, ResourceQuota, LimitRange и PDB
 * **HPA и spread constraints** включаются флагом под нужное окружение
 
-</td>
-<td valign="top" width="50%">
-
 ### 🔧 Доменные оверлеи
 * **4 чистых домена:** networking, security, delivery и observability
 * **Готовность к зеркалам:** сброс digest для прокси-registry
 * **Поддержка Canary:** встроенный шаблон Flagger + Istio + VictoriaMetrics
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@
 4. **Публикация в OCI** поставляет чарты вместе с доменными оверлеями platform/.
 
 ```mermaid
-flowchart LR
+flowchart TD
     LIB["app-library v1.0.0\n(Общие DRY-шаблоны)"] --> APP["service-app\n(1 строка + values)"]
     PLAT["platform/ оверлеи\n(01 Net · 02 Sec · 03 Del · 04 Obs)"] --> K8S["Kubernetes-кластер\n(AWS EKS или On-Prem)"]
     APP --> K8S
@@ -103,47 +92,21 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Безопасность и надёжность
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 👤 Non-Root и Read-Only FS
-UID 10001, read-only корневая ФС, RuntimeDefault seccomp и сброс Linux capabilities.
-
-</td>
-<td valign="top" width="50%">
-
-### 🧱 Квоты и PDB
-В production автоматически включаются PriorityClass, ResourceQuota, LimitRange и PDB.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🔐 External Secrets v1
-Ноль секретов в values — доступы приходят динамически из ClusterSecretStore.
-
-</td>
-<td valign="top" width="50%">
-
-### 🌐 Ролевая изоляция
-Оверлеи фиксируют ingress, мониторинг и приложения на выделенных пулах нод.
-
-</td>
-</tr>
-</table>
+* **👤 Non-Root и Read-Only FS** — UID 10001, read-only корневая ФС, RuntimeDefault seccomp и сброс Linux capabilities.
+* **🧱 Квоты и PDB** — В production автоматически включаются PriorityClass, ResourceQuota, LimitRange и PDB.
+* **🔐 External Secrets v1** — Ноль секретов в values — доступы приходят динамически из ClusterSecretStore.
+* **🌐 Ролевая изоляция** — Оверлеи фиксируют ingress, мониторинг и приложения на выделенных пулах нод.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Быстрый старт
 
-| Шаг | Действие | Время |
-| :-: | :--- | :--- |
-| **1** | Собрать локальную зависимость app-library | **&lt; 2с** офлайн |
-| **2** | Выполнить lint и рендер production-манифестов | **&lt; 3с** офлайн |
-| **3** | Отправить версионированный архив в OCI registry | CI main / tags |
+| Шаг | Описание |
+| :--- | :--- |
+| **1 · Собрать локальную зависимость app-library** | **&lt; 2с** офлайн |
+| **2 · Выполнить lint и рендер production-манифестов** | **&lt; 3с** офлайн |
+| **3 · Отправить версионированный архив в OCI registry** | CI main / tags |
 
 <details>
 <summary>📋 <b>Показать команды проверки и публикации</b></summary>

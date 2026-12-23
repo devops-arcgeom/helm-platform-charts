@@ -46,12 +46,12 @@
 
 Microservices consume a single versioned **library chart (app-library)** while cluster add-ons live in 4 clean domain folders (**networking, security, delivery, observability**) — fully portable across AWS EKS and on-premises Kubernetes.
 
-| Challenge | Before | **After (Measured Impact)** |
-| :--- | :--- | :--- |
-| **YAML Copy-Paste** | 20+ repos duplicating templates | **~80% less YAML** — update app-library once |
-| **Insecure Defaults** | Containers run as root by mistake | **100% restricted defaults** (non-root, read-only FS) |
-| **Slow Validation** | Requires registry access to lint | **&lt; 5s offline lint &amp; render** via local dependency |
-| **Deprecated APIs** | Old v1beta1 ExternalSecrets fail | **Stable ESO v1** across every chart |
+| Area | Result |
+| :--- | :--- |
+| **YAML Copy-Paste** | **~80% less YAML** — update app-library once |
+| **Insecure Defaults** | **100% restricted defaults** (non-root, read-only FS) |
+| **Slow Validation** | **&lt; 5s offline lint &amp; render** via local dependency |
+| **Deprecated APIs** | **Stable ESO v1** across every chart |
 
 > 🚀 Topic: **delivery** — zero cloud lock-in, works on AWS EKS and On-Premises Kubernetes.
 
@@ -60,26 +60,15 @@ Microservices consume a single versioned **library chart (app-library)** while c
 <a id="features"></a>
 ## ✨ Key Features
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
 ### 🧩 DRY Library Chart
 * **1-line templates** in service-app delegating all YAML to app-library
 * **Built-in guards** for PriorityClass, ResourceQuota, LimitRange, and PDB
 * **HPA &amp; spread constraints** toggleable cleanly per environment
 
-</td>
-<td valign="top" width="50%">
-
 ### 🔧 Domain Infrastructure Overlays
 * **4 clean domains:** networking, security, delivery, and observability
 * **Mirror-friendly ingress** clearing pinned digests for proxy registries
 * **Canary-ready** Flagger + Istio + VictoriaMetrics SLO toggle
-
-</td>
-</tr>
-</table>
 
 ---
 
@@ -92,7 +81,7 @@ Microservices consume a single versioned **library chart (app-library)** while c
 4. **Publish to OCI &amp; layer overlays** for networking, security, delivery, and observability.
 
 ```mermaid
-flowchart LR
+flowchart TD
     LIB["app-library v1.0.0\n(DRY Shared Templates)"] --> APP["service-app\n(1-line includes + values)"]
     PLAT["platform/ Overlays\n(01 Net · 02 Sec · 03 Del · 04 Obs)"] --> K8S["Kubernetes Cluster\n(AWS EKS or On-Prem)"]
     APP --> K8S
@@ -103,47 +92,21 @@ flowchart LR
 <a id="security"></a>
 ## 🛡️ Security &amp; Reliability
 
-<table>
-<tr>
-<td valign="top" width="50%">
-
-### 👤 Non-Root &amp; Read-Only FS
-Enforces UID 10001, read-only root filesystem, RuntimeDefault seccomp, and dropped Linux capabilities.
-
-</td>
-<td valign="top" width="50%">
-
-### 🧱 Quota &amp; PDB Protection
-Production enables PriorityClass, ResourceQuota, LimitRange, and PodDisruptionBudget automatically.
-
-</td>
-</tr>
-<tr>
-<td valign="top" width="50%">
-
-### 🔐 External Secrets v1
-Zero secrets in values files — credentials sync dynamically from ClusterSecretStore.
-
-</td>
-<td valign="top" width="50%">
-
-### 🌐 Role-Taint Isolation
-Platform overlays pin ingress, monitoring, and apps onto dedicated node pools.
-
-</td>
-</tr>
-</table>
+* **👤 Non-Root &amp; Read-Only FS** — Enforces UID 10001, read-only root filesystem, RuntimeDefault seccomp, and dropped Linux capabilities.
+* **🧱 Quota &amp; PDB Protection** — Production enables PriorityClass, ResourceQuota, LimitRange, and PodDisruptionBudget automatically.
+* **🔐 External Secrets v1** — Zero secrets in values files — credentials sync dynamically from ClusterSecretStore.
+* **🌐 Role-Taint Isolation** — Platform overlays pin ingress, monitoring, and apps onto dedicated node pools.
 
 ---
 
 <a id="deploy"></a>
 ## 🚀 Quick Start
 
-| Step | Action | Expected Time |
-| :-: | :--- | :--- |
-| **1** | Build local app-library dependency | **&lt; 2s** offline |
-| **2** | Run Helm lint &amp; render production YAML | **&lt; 3s** offline |
-| **3** | Push versioned chart archive to OCI registry | CI main / tags |
+| Step | Details |
+| :--- | :--- |
+| **1 · Build local app-library dependency** | **&lt; 2s** offline |
+| **2 · Run Helm lint &amp; render production YAML** | **&lt; 3s** offline |
+| **3 · Push versioned chart archive to OCI registry** | CI main / tags |
 
 <details>
 <summary>📋 <b>View Lint &amp; OCI Publish Commands</b></summary>
